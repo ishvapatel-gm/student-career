@@ -663,7 +663,7 @@
 
     async function loadResume() {
       try {
-        const res = await fetch("http://localhost:5000/api/resume/" + currentUser.id);
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/resume/" + currentUser.id);
         const resume = await res.json();
         
         if (resume && resume._id) {
@@ -948,7 +948,7 @@
       }
 
       try {
-        const res = await fetch("http://localhost:5000/api/resume/save", {
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/resume/save", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({

@@ -357,7 +357,7 @@
         // If no stored skills, fetch from resume
         if (userSkills.length === 0) {
           try {
-            const res = await fetch("http://localhost:5000/api/resume/skills/" + currentUser.id);
+            const res = await fetch("https://student-career-gs0f.onrender.com/api/resume/skills/" + currentUser.id);
             const data = await res.json();
             userSkills = data.skills || [];
           } catch (e) {
@@ -369,12 +369,12 @@
         displaySkills();
 
         // Load all internships
-        const res = await fetch("http://localhost:5000/api/internships");
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/internships");
         const internships = await res.json();
         allInternships = internships || [];
 
         // Load locations
-        const locRes = await fetch("http://localhost:5000/api/internships/locations/all");
+        const locRes = await fetch("https://student-career-gs0f.onrender.com/api/internships/locations/all");
         const locations = await locRes.json();
         const locationSelect = document.getElementById("locationFilter");
         locations.forEach(loc => {
@@ -412,7 +412,7 @@
       const location = document.getElementById("locationFilter").value;
       const source = document.getElementById("sourceFilter").value;
 
-      let query = "http://localhost:5000/api/internships?";
+      let query = "https://student-career-gs0f.onrender.com/api/internships?";
       const params = [];
       
       if (userSkills.length > 0) {

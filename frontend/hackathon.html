@@ -387,7 +387,7 @@
 
     async function loadHackathons(filters = {}) {
       try {
-        let url = "http://localhost:5000/api/hackathons?";
+        let url = "https://student-career-gs0f.onrender.com/api/hackathons?";
         if (filters.platform) url += `platform=${filters.platform}&`;
         if (filters.location) url += `location=${filters.location}&`;
         if (filters.subject) url += `subject=${filters.subject}&`;
@@ -415,7 +415,7 @@
     async function loadFilters() {
       try {
         // Load locations
-        const locRes = await fetch("http://localhost:5000/api/hackathons/locations/all");
+        const locRes = await fetch("https://student-career-gs0f.onrender.com/api/hackathons/locations/all");
         const locations = await locRes.json();
         allLocations = locations;
 
@@ -428,7 +428,7 @@
         });
 
         // Load subjects
-        const subRes = await fetch("http://localhost:5000/api/hackathons/subjects/all");
+        const subRes = await fetch("https://student-career-gs0f.onrender.com/api/hackathons/subjects/all");
         const subjects = await subRes.json();
         allSubjects = subjects;
 

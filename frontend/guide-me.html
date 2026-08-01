@@ -709,7 +709,7 @@
     async function loadSubjects() {
       try {
         console.log("Loading subjects from API...");
-        const res = await fetch("http://localhost:5000/api/subjects/all");
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/subjects/all");
         
         if (!res.ok) {
           throw new Error(`API returned ${res.status}`);
@@ -779,7 +779,7 @@
     async function loadSubjectDetail(subjectId) {
       try {
         console.log("Loading subject detail for:", subjectId);
-        const res = await fetch("http://localhost:5000/api/subjects/" + subjectId);
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/subjects/" + subjectId);
         
         if (!res.ok) {
           throw new Error(`API returned ${res.status}`);
@@ -980,7 +980,7 @@
 
     async function addInterest() {
       try {
-        const res = await fetch("http://localhost:5000/api/subjects/interested/" + currentSubjectId, {
+        const res = await fetch("https://student-career-gs0f.onrender.com/api/subjects/interested/" + currentSubjectId, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ userId: currentUser.id })
