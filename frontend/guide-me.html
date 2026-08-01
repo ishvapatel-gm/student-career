@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Guide Me - Career Roadmap</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		:root {
+			--primary-1: #667eea;
+			--primary-2: #764ba2;
+			--accent-grad: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%);
+			--muted-bg-1: #f5f7fb;
+			--muted-bg-2: #eef2ff;
+			--card-radius: 14px;
+			--card-shadow: 0 10px 30px rgba(16,24,40,0.06);
+			--accent-shadow: rgba(102,126,234,0.3);
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background: linear-gradient(135deg, var(--muted-bg-1) 0%, var(--muted-bg-2) 100%);
+			min-height: 100vh;
+			padding: 20px;
+		}
+
+		.top-bar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 30px;
+			background: white;
+			padding: 15px 25px;
+			border-radius: 12px;
+			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+			flex-wrap: wrap;
+			gap: 20px;
+		}
+
+		.back-link {
+			color: #667eea;
+			cursor: pointer;
+			font-size: 16px;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+
+		.back-link:hover {
+			color: #764ba2;
+			gap: 12px;
+		}
+
+		#pageTitle {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin: 0;
+			font-size: 24px;
+		}
+
+		.logout-btn {
+			padding: 10px 24px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-size: 14px;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+		}
+
+		.logout-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		/* Subjects List View */
+		.subjects-view {
+			display: block;
+		}
+
+		.subjects-view.hidden {
+			display: none;
+		}
+
+		h1 {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 12px;
+			font-size: 32px;
+		}
+
+		.subtitle {
+			color: #6b7280;
+			margin-bottom: 30px;
+			font-size: 16px;
+		}
+
+		.subjects-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+			gap: 25px;
+			margin-bottom: 30px;
+		}
+
+		.subject-card {
+			background: white;
+			padding: 0;
+			border-radius: 15px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+			cursor: pointer;
+			transition: all 0.3s ease;
+			text-align: center;
+			overflow: hidden;
+			border: 2px solid transparent;
+		}
+
+		.subject-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+			border-color: rgba(102, 126, 234, 0.5);
+		}
+
+		.subject-card img {
+			display: block;
+			width: 100%;
+			height: 170px;
+			object-fit: cover;
+			background: linear-gradient(180deg, #eef2ff, #f8fafc);
+			border-radius: 12px 12px 0 0;
+		}
+
+		.subject-card img[alt] {
+			/* force visible image area and good contrast */
+			min-height: 120px;
+			max-height: 220px;
+		}
+
+		.subject-card-content {
+			padding: 20px;
+		}
+
+		.subject-card h3 {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 10px;
+			font-size: 18px;
+			font-weight: 700;
+		}
+
+		.subject-card p {
+			color: #6b7280;
+			font-size: 14px;
+			line-height: 1.6;
+		}
+
+		/* Detail View */
+		.detail-view {
+			display: none;
+		}
+
+		.detail-view.active {
+			display: block;
+		}
+
+		.detail-header {
+			display: flex;
+			gap: 30px;
+			margin-bottom: 30px;
+			align-items: flex-start;
+			background: white;
+			padding: 30px;
+			border-radius: 15px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+		}
+
+		.detail-header img {
+			width: 220px;
+			height: 220px;
+			border-radius: 12px;
+			object-fit: cover;
+			flex-shrink: 0;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+		}
+
+		.detail-info {
+			flex: 1;
+		}
+
+		.detail-info h2 {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 12px;
+			font-size: 28px;
+			font-weight: 700;
+		}
+
+		.detail-info p {
+			color: #4b5563;
+			margin-bottom: 18px;
+			line-height: 1.7;
+			font-size: 15px;
+		}
+
+		.button-group {
+			display: flex;
+			gap: 12px;
+			margin-top: 18px;
+			flex-wrap: wrap;
+		}
+
+		.interested-btn {
+			background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+			color: white;
+			padding: 12px 28px;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-size: 15px;
+			font-weight: 700;
+			transition: all 0.3s ease;
+			box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+		}
+
+		.interested-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 28px rgba(16, 185, 129, 0.5);
+		}
+
+		.interested-btn.added {
+			background: #9ca3af;
+			cursor: not-allowed;
+			box-shadow: none;
+		}
+
+		.interested-btn.added:hover {
+			transform: none;
+		}
+
+		.back-btn {
+			background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+			color: white;
+			padding: 12px 28px;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-size: 15px;
+			font-weight: 700;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+		}
+
+		.back-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 20px rgba(107, 114, 128, 0.4);
+		}
+
+		.roadmap-btn {
+			background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+			color: white;
+			padding: 12px 28px;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-size: 15px;
+			font-weight: 700;
+			transition: all 0.3s ease;
+			box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+		}
+
+		.roadmap-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 28px rgba(139, 92, 246, 0.5);
+		}
+
+		.section {
+			margin-top: 25px;
+			padding: 25px;
+			background: white;
+			border-radius: 15px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+		}
+
+		.section h3 {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 18px;
+			font-size: 18px;
+			font-weight: 700;
+			border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+			padding-bottom: 12px;
+		}
+
+		.section-item {
+			margin: 12px 0;
+			padding: 14px;
+			background: linear-gradient(135deg, #f5f7fa 0%, #e5e7f0 100%);
+			border-left: 4px solid #667eea;
+			border-radius: 8px;
+			transition: all 0.3s ease;
+		}
+
+		.section-item:hover {
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+			transform: translateX(5px);
+		}
+
+		.section-item a {
+			color: #667eea;
+			text-decoration: none;
+			font-weight: 600;
+			cursor: pointer;
+			transition: color 0.3s ease;
+		}
+
+		.section-item a:hover {
+			color: #764ba2;
+			text-decoration: underline;
+		}
+
+		.section-item strong {
+			color: #1f2937;
+			display: block;
+			margin-bottom: 5px;
+			font-weight: 700;
+		}
+
+		/* Detailed Roadmap View */
+		.roadmap-view {
+			display: none;
+		}
+
+		.roadmap-view.active {
+			display: block;
+		}
+
+		.roadmap-title {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			font-size: 32px;
+			margin-bottom: 30px;
+			font-weight: 700;
+		}
+
+		.step-cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 25px;
+			margin-bottom: 35px;
+		}
+
+		.step-card {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			padding: 28px;
+			border-radius: 12px;
+			box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+			transition: all 0.3s ease;
+		}
+
+		.step-card:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+		}
+
+		.step-card:nth-child(2n) {
+			background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+			box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+		}
+
+		.step-card:nth-child(2n):hover {
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+		}
+
+		.step-card:nth-child(3n) {
+			background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+			box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+		}
+
+		.step-card:nth-child(3n):hover {
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+		}
+
+		.step-card:nth-child(4n) {
+			background: linear-gradient(135deg, #c7b2ff 0%, #a78bfa 100%);
+			box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+		}
+
+		.step-card:nth-child(4n):hover {
+			box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+		}
+
+		.step-number {
+			font-size: 40px;
+			font-weight: 700;
+			margin-bottom: 12px;
+			opacity: 0.9;
+		}
+
+		.step-title {
+			font-size: 20px;
+			font-weight: 700;
+			margin-bottom: 14px;
+		}
+
+		.step-content {
+			font-size: 14px;
+			line-height: 1.7;
+			opacity: 0.95;
+		}
+
+		.skills-list,
+		.tools-list,
+		.projects-list {
+			margin-top: 18px;
+			font-size: 14px;
+		}
+
+		.skills-list li,
+		.tools-list li,
+		.projects-list li {
+			margin: 8px 0;
+			list-style-position: inside;
+		}
+
+		.resources-section {
+			background: white;
+			padding: 28px;
+			border-radius: 15px;
+			margin-bottom: 25px;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.2);
+		}
+
+		.resources-section h3 {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			margin-bottom: 20px;
+			font-size: 20px;
+			font-weight: 700;
+		}
+
+		.resource-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+			gap: 20px;
+		}
+
+		.resource-card {
+			background: white;
+			padding: 20px;
+			border-radius: 12px;
+			border: 2px solid #e5e7eb;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+		}
+
+		.resource-card:hover {
+			border-color: #667eea;
+			box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+			transform: translateY(-3px);
+		}
+
+		.resource-icon {
+			font-size: 32px;
+			margin-bottom: 12px;
+			display: block;
+		}
+
+		.resource-title {
+			font-weight: 700;
+			color: #1f2937;
+			margin-bottom: 10px;
+			font-size: 15px;
+		}
+
+		.resource-link {
+			color: #667eea;
+			text-decoration: none;
+			font-weight: 700;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			transition: all 0.3s ease;
+		}
+
+		.resource-link:hover {
+			color: #764ba2;
+			gap: 10px;
+		}
+
+		.empty-message {
+			color: #9ca3af;
+			font-style: italic;
+			text-align: center;
+			padding: 30px;
+			font-size: 16px;
+		}
+
+		.loading {
+			text-align: center;
+			padding: 50px;
+			color: #6b7280;
+			font-size: 18px;
+		}
+
+		@media (max-width: 768px) {
+			.detail-header {
+				flex-direction: column;
+				text-align: center;
+			}
+
+			.subject-card-content {
+				padding: 15px;
+			}
+
+			.step-cards {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="top-bar">
+		<div id="backLink" class="back-link" onclick="backToDashboard()" style="display: none">
+			← Back to Dashboard
+		</div>
+		<h2 id="pageTitle">Guide Me - Career Roadmap</h2>
+		<button class="logout-btn" onclick="logout()">🚪 Logout</button>
+	</div>
+
+	<div class="container">
+		<!-- Subjects List View -->
+		<div class="subjects-view" id="subjectsView">
+			<h1>🎯 Explore Career Paths</h1>
+			<p class="subtitle">Choose a field to explore roadmap, learning steps, YouTube channels, and book recommendations</p>
+			<div style="margin-bottom: 25px">
+				<button class="back-btn" onclick="backToDashboard()">← Back to Dashboard</button>
+			</div>
+			<div class="subjects-grid" id="subjectsGrid">
+				<div class="loading">Loading careers...</div>
+      </div>
+    </div>
+
+    <!-- Subject Detail View -->
+    <div class="detail-view" id="subjectDetailView">
+      <div style="margin-bottom: 20px">
+        <button class="back-btn" onclick="backToSubjects()">← Back to Subjects</button>
+      </div>
+      
+      <div class="detail-header">
+        <img id="detailPhoto" src="" alt="Subject">
+        <div class="detail-info">
+          <h2 id="detailName"></h2>
+          <p id="detailDescription"></p>
+          <div class="button-group">
+            <button class="roadmap-btn" id="detailedRoadmapBtn" onclick="viewDetailedRoadmap()" style="display:none">🗺️ Detailed Roadmap</button>
+            <button class="interested-btn" id="interestedBtn" onclick="addInterest()">✓ Add to My Interests</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>🗺️ Roadmap</h3>
+        <p id="detailRoadmap" style="color: #555; line-height: 1.8"></p>
+      </div>
+
+      <div class="section">
+        <h3>📺 YouTube Channels</h3>
+        <div id="detailChannels"></div>
+      </div>
+
+      <div class="section">
+        <h3>📝 Notes & Resources</h3>
+        <div id="detailNotes"></div>
+      </div>
+
+      <div class="section">
+        <h3>📚 Recommended Books</h3>
+        <div id="detailBooks"></div>
+      </div>
+    </div>
+
+    <!-- Detailed Roadmap View -->
+    <div class="roadmap-view" id="detailedRoadmapView">
+      <div style="margin-bottom: 20px">
+        <button class="back-btn" onclick="backToDetail()">← Back to Career Path</button>
+      </div>
+      
+      <h1 class="roadmap-title" id="roadmapTitle"></h1>
+      
+      <!-- Step Cards -->
+      <div id="stepCardsContainer"></div>
+      
+      <!-- Skills Section -->
+      <div class="resources-section">
+        <h3>🎯 Core Skills to Learn</h3>
+        <div id="skillsList"></div>
+      </div>
+      
+      <!-- Tools Section -->
+      <div class="resources-section">
+        <h3>🛠️ Tools & Technologies</h3>
+        <div id="toolsList"></div>
+      </div>
+      
+      <!-- Projects Section -->
+      <div class="resources-section">
+        <h3>💻 Hands-On Projects</h3>
+        <div id="projectsList"></div>
+      </div>
+      
+      <!-- YouTube Channels -->
+      <div class="resources-section">
+        <h3>📺 YouTube Channels</h3>
+        <div class="resource-grid" id="youtubeChannels"></div>
+      </div>
+      
+      <!-- Books & Resources -->
+      <div class="resources-section">
+        <h3>📚 Recommended Books & Resources</h3>
+        <div class="resource-grid" id="booksAndResources"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let currentSubjectId = null;
+    let currentSubjectData = null;
+
+    window.onload = function() {
+      const user = JSON.parse(localStorage.getItem("user"));
+      if (!user) {
+        window.location.href = "login.html";
+      } else {
+        currentUser = user;
+        loadSubjects();
+      }
+    };
+
+    function getImageUrl(name, photo) {
+      // Prefer explicit photo if provided
+      if (photo) return photo;
+
+      // Mapping uses arrays of related queries to increase variety
+      const mapping = {
+        'Data Scientist': ['data+science','data+analysis','data+visualization'],
+        'Web Developer': ['web+development','coding+workspace','laptop+coding'],
+        'Frontend Developer': ['frontend+development','ui+ux+design','css+html+javascript'],
+        'Backend Developer': ['backend+development','server+code','api+development'],
+        'Full Stack Developer': ['full+stack+developer','web+development','software+engineering'],
+        'UI/UX Designer': ['ui+ux+design','graphic+design','product+design'],
+        'Cyber Security': ['cyber+security','security+team','security+monitoring'],
+        'Cloud Engineer': ['cloud+computing','cloud+infrastructure','devops+cloud'],
+        'AI Engineer': ['artificial+intelligence','ai+research','deep+learning'],
+        'Machine Learning Engineer': ['machine+learning','ml+model','data+science'],
+        'Product Manager': ['product+management','product+meeting','product+strategy'],
+        'DevOps': ['devops','ci+cd','automation+infrastructure'],
+        'Mobile Developer': ['mobile+app+development','android+development','ios+development'],
+        'Embedded Systems': ['embedded+systems','hardware+development','iot+devices'],
+        'Software Engineer': ['software+engineering','programming+code','developer+workspace']
+      };
+
+      // Normalize name and pick a query list, fallback to name-based single query
+      const key = Object.keys(mapping).find(k => name && name.toLowerCase().includes(k.toLowerCase()));
+      const queries = key ? mapping[key] : [encodeURIComponent(name || 'technology')];
+
+      // Choose a query deterministically based on the name so the same subject gets a consistent image
+      const hash = Array.from((name || '')).reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 0);
+      const selected = queries[hash % queries.length];
+
+      // Use Unsplash source + sig to vary results and avoid identical images across different queries
+      const safeQuery = selected.replace(/\s+/g, '+');
+      const sig = encodeURIComponent(hash.toString());
+      return `https://source.unsplash.com/600x400/?${safeQuery}&sig=${sig}`;
+    }
+
+    async function loadSubjects() {
+      try {
+        console.log("Loading subjects from API...");
+        const res = await fetch("http://localhost:5000/api/subjects/all");
+        
+        if (!res.ok) {
+          throw new Error(`API returned ${res.status}`);
+        }
+        
+        const subjects = await res.json();
+        console.log("Subjects loaded:", subjects);
+        
+        const grid = document.getElementById("subjectsGrid");
+        grid.innerHTML = "";
+        
+        if (subjects.length === 0) {
+          grid.innerHTML = "<p class='empty-message'>No subjects available yet. Please check back later!</p>";
+          return;
+        }
+        
+        subjects.forEach(subject => {
+          const card = document.createElement("div");
+          card.className = "subject-card";
+          card.onclick = () => loadSubjectDetail(subject._id);
+
+          const imageUrl = getImageUrl(subject.name, subject.photo);
+
+          // Create image element and attach robust handlers
+          const img = document.createElement('img');
+          img.className = 'subject-image';
+          img.loading = 'lazy';
+          img.alt = subject.name || 'Subject image';
+
+          // Fallback placeholder using subject name
+          const fallback = 'https://via.placeholder.com/600x400/667eea/ffffff?text=' + encodeURIComponent(subject.name || 'Career');
+
+          img.onerror = function() {
+            // only attempt fallback once
+            this.onerror = null;
+            this.src = fallback;
+          };
+
+          img.onload = function() {
+            // If image failed silently (some CDNs can return non-image responses), check naturalWidth
+            if (!this.naturalWidth || this.naturalWidth < 10) {
+              this.src = fallback;
+            }
+          };
+
+          // Set source last to trigger handlers reliably
+          img.src = imageUrl;
+
+          const content = document.createElement('div');
+          content.className = 'subject-card-content';
+          content.innerHTML = `
+            <h3>${subject.name}</h3>
+            <p>${subject.description || 'Click to learn more'}</p>
+          `;
+
+          card.appendChild(img);
+          card.appendChild(content);
+          grid.appendChild(card);
+        });
+      } catch (error) {
+        console.error("Error loading subjects:", error);
+        const grid = document.getElementById("subjectsGrid");
+        grid.innerHTML = `<p class='empty-message' style='grid-column: 1/-1'>⚠️ Error loading subjects. Make sure backend is running on port 5000.<br><small>${error.message}</small></p>`;
+      }
+    }
+
+    async function loadSubjectDetail(subjectId) {
+      try {
+        console.log("Loading subject detail for:", subjectId);
+        const res = await fetch("http://localhost:5000/api/subjects/" + subjectId);
+        
+        if (!res.ok) {
+          throw new Error(`API returned ${res.status}`);
+        }
+        
+        const subject = await res.json();
+        console.log("Subject detail loaded:", subject);
+        
+        currentSubjectId = subjectId;
+        
+        // Detail photo with robust handlers
+        const detailPhoto = document.getElementById("detailPhoto");
+        const detailFallback = "https://via.placeholder.com/600x400/667eea/ffffff?text=" + encodeURIComponent(subject.name || 'Career');
+        detailPhoto.alt = subject.name || 'Subject image';
+        detailPhoto.onerror = function() { this.onerror = null; this.src = detailFallback; };
+        detailPhoto.onload = function() { if (!this.naturalWidth || this.naturalWidth < 10) { this.src = detailFallback; } };
+        detailPhoto.src = getImageUrl(subject.name, subject.photo);
+        document.getElementById("detailName").textContent = subject.name;
+        document.getElementById("detailDescription").textContent = subject.description || "Career path exploration";
+        document.getElementById("detailRoadmap").textContent = subject.roadmap || "Roadmap not available yet";
+        
+        // Show detailed roadmap button if data exists
+        const roadmapBtn = document.getElementById("detailedRoadmapBtn");
+        if (subject.detailedRoadmap) {
+          roadmapBtn.style.display = "inline-block";
+          currentSubjectData = subject;
+        } else {
+          roadmapBtn.style.display = "none";
+        }
+        
+        // Render channels
+        const channelsDiv = document.getElementById("detailChannels");
+        channelsDiv.innerHTML = "";
+        if (subject.youtubeChannels && subject.youtubeChannels.length > 0) {
+          subject.youtubeChannels.forEach(channel => {
+            const item = document.createElement("div");
+            item.className = "section-item";
+            item.innerHTML = `<a href="${channel.url}" target="_blank">▶️ ${channel.name}</a>`;
+            channelsDiv.appendChild(item);
+          });
+        } else {
+          channelsDiv.innerHTML = "<p class='empty-message'>No channels added yet</p>";
+        }
+        
+        // Render notes
+        const notesDiv = document.getElementById("detailNotes");
+        notesDiv.innerHTML = "";
+        if (subject.notes && subject.notes.length > 0) {
+          subject.notes.forEach(note => {
+            const item = document.createElement("div");
+            item.className = "section-item";
+            item.innerHTML = `<a href="${note.link}" target="_blank">📄 ${note.title}</a>`;
+            notesDiv.appendChild(item);
+          });
+        } else {
+          notesDiv.innerHTML = "<p class='empty-message'>No notes added yet</p>";
+        }
+        
+        // Render books
+        const booksDiv = document.getElementById("detailBooks");
+        booksDiv.innerHTML = "";
+        if (subject.books && subject.books.length > 0) {
+          subject.books.forEach(book => {
+            const item = document.createElement("div");
+            item.className = "section-item";
+            item.innerHTML = `<strong>${book.title}</strong><span>by ${book.author}</span><a href="${book.link}" target="_blank">[Read More]</a>`;
+            booksDiv.appendChild(item);
+          });
+        } else {
+          booksDiv.innerHTML = "<p class='empty-message'>No books added yet</p>";
+        }
+        
+        // Check if already interested
+        const interestedBtn = document.getElementById("interestedBtn");
+        if (currentUser.interests && currentUser.interests.includes(subject.name)) {
+          interestedBtn.textContent = "✓ Already in Interests";
+          interestedBtn.classList.add("added");
+          interestedBtn.onclick = null;
+        } else {
+          interestedBtn.textContent = "✓ Add to My Interests";
+          interestedBtn.classList.remove("added");
+          interestedBtn.onclick = addInterest;
+        }
+        
+        // Switch view
+        document.getElementById("subjectsView").classList.add("hidden");
+        document.getElementById("subjectDetailView").classList.add("active");
+        document.getElementById("backLink").style.display = "flex";
+      } catch (error) {
+        console.error("Error loading subject detail:", error);
+        alert("Error loading subject details: " + error.message);
+      }
+    }
+
+    function backToSubjects() {
+      document.getElementById("subjectsView").classList.remove("hidden");
+      document.getElementById("subjectDetailView").classList.remove("active");
+      document.getElementById("backLink").style.display = "none";
+    }
+
+    function backToDetail() {
+      document.getElementById("subjectDetailView").classList.add("active");
+      document.getElementById("detailedRoadmapView").classList.remove("active");
+    }
+
+    function viewDetailedRoadmap() {
+      if (!currentSubjectData || !currentSubjectData.detailedRoadmap) {
+        alert("Detailed roadmap not available");
+        return;
+      }
+
+      const roadmap = currentSubjectData.detailedRoadmap;
+      
+      // Set title
+      document.getElementById("roadmapTitle").textContent = `${currentSubjectData.name} - Step-by-Step Roadmap`;
+      
+      // Render step cards
+      const stepsContainer = document.getElementById("stepCardsContainer");
+      stepsContainer.innerHTML = "";
+      if (roadmap.steps && roadmap.steps.length > 0) {
+        roadmap.steps.forEach((step, index) => {
+          const card = document.createElement("div");
+          card.className = "step-card";
+          card.innerHTML = `
+            <div class="step-number">Step ${index + 1}</div>
+            <div class="step-title">${step.title}</div>
+            <div class="step-content">${step.description}</div>
+          `;
+          stepsContainer.appendChild(card);
+        });
+      }
+      
+      // Render core skills
+      const skillsContainer = document.getElementById("skillsList");
+      skillsContainer.innerHTML = "";
+      if (roadmap.skills && roadmap.skills.length > 0) {
+        const skillsList = `<ul class="skills-list">${roadmap.skills.map(skill => `<li>✓ ${skill}</li>`).join("")}</ul>`;
+        skillsContainer.innerHTML = skillsList;
+      }
+      
+      // Render tools
+      const toolsContainer = document.getElementById("toolsList");
+      toolsContainer.innerHTML = "";
+      if (roadmap.tools && roadmap.tools.length > 0) {
+        const toolsList = `<ul class="tools-list">${roadmap.tools.map(tool => `<li>⚙️ ${tool}</li>`).join("")}</ul>`;
+        toolsContainer.innerHTML = toolsList;
+      }
+      
+      // Render projects
+      const projectsContainer = document.getElementById("projectsList");
+      projectsContainer.innerHTML = "";
+      if (roadmap.projects && roadmap.projects.length > 0) {
+        const projectsList = `<ul class="projects-list">${roadmap.projects.map(project => `<li>💡 ${project}</li>`).join("")}</ul>`;
+        projectsContainer.innerHTML = projectsList;
+      }
+      
+      // Render YouTube channels
+      const youtubeContainer = document.getElementById("youtubeChannels");
+      youtubeContainer.innerHTML = "";
+      if (roadmap.youtubeChannels && roadmap.youtubeChannels.length > 0) {
+        roadmap.youtubeChannels.forEach(channel => {
+          const card = document.createElement("div");
+          card.className = "resource-card";
+          card.innerHTML = `
+            <div class="resource-icon">📺</div>
+            <div class="resource-title">${channel.name}</div>
+            <a href="${channel.url}" target="_blank" class="resource-link">Visit Channel ↗</a>
+          `;
+          youtubeContainer.appendChild(card);
+        });
+      }
+      
+      // Render books & resources
+      const booksContainer = document.getElementById("booksAndResources");
+      booksContainer.innerHTML = "";
+      if (roadmap.books && roadmap.books.length > 0) {
+        roadmap.books.forEach(book => {
+          const card = document.createElement("div");
+          card.className = "resource-card";
+          card.innerHTML = `
+            <div class="resource-icon">📚</div>
+            <div class="resource-title">${book.title}</div>
+            <div style="font-size:12px; color:#666; margin:5px 0">${book.author}</div>
+            <a href="${book.link}" target="_blank" class="resource-link">Learn More ↗</a>
+          `;
+          booksContainer.appendChild(card);
+        });
+      }
+      
+      // Switch views
+      document.getElementById("subjectDetailView").classList.remove("active");
+      document.getElementById("detailedRoadmapView").classList.add("active");
+    }
+
+    function backToDashboard() {
+      window.location.href = "dashboard.html";
+    }
+
+    async function addInterest() {
+      try {
+        const res = await fetch("http://localhost:5000/api/subjects/interested/" + currentSubjectId, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: currentUser.id })
+        });
+
+        const result = await res.json();
+        if (res.status === 200) {
+          currentUser.interests = result.user.interests;
+          localStorage.setItem("user", JSON.stringify(currentUser));
+          
+          const btn = document.getElementById("interestedBtn");
+          btn.textContent = "✓ Already in Interests";
+          btn.classList.add("added");
+          btn.onclick = null;
+          
+          alert("✓ Added to your interests!");
+        } else {
+          alert(result.message || "Failed to add interest");
+        }
+      } catch (error) {
+        console.error("Error adding interest:", error);
+        alert("Error: Could not connect to server.");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Student Career & Growth Assistant</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		:root {
+			--primary-1: #667eea;
+			--primary-2: #764ba2;
+			--accent-grad: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%);
+			--muted-bg-1: #f5f7fb;
+			--muted-bg-2: #eef2ff;
+			--card-radius: 14px;
+			--card-shadow: 0 10px 30px rgba(16,24,40,0.06);
+			--accent-shadow: rgba(102,126,234,0.3);
+		}
+
+		/* Global theme tweaks: consistent radius, subtle glass backgrounds, and unified button styling */
+		.top-bar, .form-section, .filter-section, .item-box, .preview-section, .container .form-section {
+			border-radius: var(--card-radius);
+			box-shadow: var(--card-shadow);
+			border: 1px solid rgba(16,24,40,0.03);
+			background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+		}
+
+		.btn, .logout-btn, .btn-filter, .btn-save, .btn-search {
+			background: var(--accent-grad);
+			box-shadow: 0 8px 20px rgba(102,126,234,0.22);
+			border: none;
+			color: white;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.btn:hover, .logout-btn:hover, .btn-filter:hover, .btn-save:hover, .btn-search:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 14px 34px rgba(102,126,234,0.28);
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100vh;
+			background: linear-gradient(135deg, var(--muted-bg-1) 0%, var(--muted-bg-2) 100%);
+			position: relative;
+			overflow: hidden;
+		}
+
+		body::before {
+			content: '';
+			position: absolute;
+			width: 400px;
+			height: 400px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 50%;
+			top: -100px;
+			right: -100px;
+		}
+
+		body::after {
+			content: '';
+			position: absolute;
+			width: 300px;
+			height: 300px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 50%;
+			bottom: -50px;
+			left: -50px;
+		}
+
+		.card {
+			background: white;
+			padding: 50px 40px;
+			border-radius: 20px;
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+			text-align: center;
+			width: 100%;
+			max-width: 420px;
+			position: relative;
+			z-index: 1;
+			animation: slideUp 0.6s ease-out;
+		}
+
+		@keyframes slideUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		h1 {
+			margin: 0 0 12px;
+			font-size: 32px;
+			font-weight: 700;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		}
+
+		.subtitle {
+			color: #6b7280;
+			font-size: 14px;
+			font-weight: 500;
+			letter-spacing: 0.5px;
+			text-transform: uppercase;
+			margin-bottom: 8px;
+		}
+
+		p {
+			margin: 0 0 30px;
+			color: #4b5563;
+			font-size: 16px;
+			line-height: 1.6;
+		}
+
+		.btn-group {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.btn {
+			display: block;
+			width: 100%;
+			padding: 14px 20px;
+			border: none;
+			border-radius: 10px;
+			cursor: pointer;
+			font-size: 16px;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			text-decoration: none;
+			text-align: center;
+		}
+
+		.btn.primary {
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			color: white;
+			box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+		}
+
+		.btn.primary:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 12px 28px rgba(102, 126, 234, 0.5);
+		}
+
+		.btn.primary:active {
+			transform: translateY(0);
+		}
+
+		.btn.ghost {
+			background: transparent;
+			border: 2px solid #667eea;
+			color: #667eea;
+		}
+
+		.btn.ghost:hover {
+			background: rgba(102, 126, 234, 0.1);
+			transform: translateY(-2px);
+		}
+
+		@media (max-width: 480px) {
+			.card {
+				margin: 20px;
+				padding: 40px 30px;
+			}
+
+			h1 {
+				font-size: 28px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<div class="subtitle">Welcome</div>
+		<h1>Student Career & Growth</h1>
+		<p>Your path to career success starts here. Build your resume, explore career paths, and connect with opportunities.</p>
+
+		<div class="btn-group">
+			<button class="btn primary" onclick="location.href='register.html'">Create Account</button>
+			<button class="btn ghost" onclick="location.href='login.html'">Sign In</button>
+		</div>
+	</div>
+</body>
+</html>
